@@ -35,6 +35,11 @@ describe('manifest', () => {
     expect(Number.parseFloat(gecko.strict_min_version)).toBeGreaterThanOrEqual(140);
   });
 
+  it('runs on Firefox for Android too', () => {
+    const android = manifest.browser_specific_settings.gecko_android;
+    expect(Number.parseFloat(android.strict_min_version)).toBeGreaterThanOrEqual(142);
+  });
+
   it('ships every icon it declares', () => {
     expect(Object.keys(manifest.icons)).toEqual(['16', '32', '48', '96', '128']);
     for (const file of Object.values(manifest.icons)) expect(existsSync(new URL(file, root))).toBe(true);

@@ -21,6 +21,28 @@ describe('render', () => {
     expect([...weekdays].sort()).toEqual(['0', '1', '3', '4']);
   });
 
+  it('groups each week in its own block, names repeated for narrow screens', () => {
+    const blocks = [...view.querySelectorAll('.kq-grid > .kq-week-block')];
+    expect(blocks).toHaveLength(5);
+    for (const block of blocks) {
+      expect(block.querySelectorAll('.kq-weekdays')).toHaveLength(1);
+      expect(block.querySelectorAll('.kq-week')).toHaveLength(2);
+    }
+    // The first block carries the row labels; the others repeat them, shown only when stacked.
+    expect(blocks[0].querySelectorAll('.kq-kid-repeat')).toHaveLength(0);
+    expect([...blocks[3].querySelectorAll('.kq-kid-repeat')].map((e) => e.textContent)).toEqual(['Louis', 'Jules']);
+  });
+
+  it('places every cell on the month grid for wide screens', () => {
+    const blocks = [...view.querySelectorAll('.kq-week-block')];
+    const place = (node) => [node.style.getPropertyValue('--col'), node.style.getPropertyValue('--row')];
+    expect(place(blocks[0].querySelector('.kq-weekdays'))).toEqual(['2', '1']);
+    expect(place(blocks[2].querySelectorAll('.kq-week')[1])).toEqual(['4', '3']);
+    expect(place(blocks[0].querySelectorAll('.kq-kid')[1])).toEqual(['1', '3']);
+    expect(blocks[2].querySelector('.kq-week').classList.contains('kq-later')).toBe(true);
+    expect(blocks[0].querySelector('.kq-week').classList.contains('kq-later')).toBe(false);
+  });
+
   it('heads each day column with its weekday and date', () => {
     const heads = [...view.querySelectorAll('.kq-weekdays')];
     expect(heads).toHaveLength(5);

@@ -22,7 +22,8 @@ par une vue mois compacte :
 - une ligne par enfant, une colonne par jour, la date en tête de chaque colonne ;
 - toutes les activités du mois sur la même page (cantine, accueil du soir…) ;
 - impression de la semaine, du mois ou de toute l'année scolaire, sur une feuille A4 ;
-- une vue plus claire pour cocher et décocher les jours en modification.
+- une vue plus claire pour cocher et décocher les jours en modification ;
+- sur téléphone (Firefox pour Android), les semaines s'empilent pour rester lisibles.
 
 Le bouton « Voir l'original » ramène à tout moment l'affichage du site.
 

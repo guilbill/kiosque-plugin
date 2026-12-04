@@ -93,37 +93,51 @@
     return button;
   }
 
+  // Wide screens lay the blocks out as one month grid (blocks are display: contents and
+  // every cell sits at its --col/--row); narrow screens stack one block per week.
+  function placed(node, col, row) {
+    node.style.setProperty('--col', String(col));
+    node.style.setProperty('--row', String(row));
+    return node;
+  }
+
+  // Every row shares the same days: the header carries each column's date once.
+  function weekHead(week, open, planning, today) {
+    const head = el('div', 'kq-weekdays');
+    for (const day of week) {
+      if (!open.includes(day.weekday)) continue;
+      const [year, month, dd] = day.date.split('-').map(Number);
+      const wd = el('span', 'kq-wd');
+      if (year !== planning.month.year || month !== planning.month.month) wd.classList.add('kq-out');
+      if (day.date === today) wd.classList.add('kq-today-head');
+      wd.append(el('span', 'kq-wd-name', WEEKDAY[day.weekday]), el('span', 'kq-wd-date', String(dd)));
+      head.append(wd);
+    }
+    return head;
+  }
+
   function grid(planning, today) {
     const open = openWeekdays(planning);
-    const weekCount = planning.children[0].days.length / 7;
     const { row } = labels(planning);
+    const rows = planning.children.map((child) => ({ child, weeks: weeks(child.days) }));
+    const weekCount = rows[0].weeks.length;
     const box = el('div', 'kq-grid');
-    box.style.gridTemplateColumns = `auto repeat(${weekCount}, 1fr)`;
-    // Every row shares the same days: the header carries each column's date once.
-    box.append(el('div'));
-    for (const week of weeks(planning.children[0].days)) {
-      const head = el('div', 'kq-weekdays');
-      for (const day of week) {
-        if (!open.includes(day.weekday)) continue;
-        const [year, month, dd] = day.date.split('-').map(Number);
-        const wd = el('span', 'kq-wd');
-        if (year !== planning.month.year || month !== planning.month.month) wd.classList.add('kq-out');
-        if (day.date === today) wd.classList.add('kq-today-head');
-        wd.append(el('span', 'kq-wd-name', WEEKDAY[day.weekday]), el('span', 'kq-wd-date', String(dd)));
-        head.append(wd);
-      }
-      box.append(head);
-    }
-    for (const child of planning.children) {
-      const [text, hover] = row(child);
-      const label = el('div', 'kq-kid', text);
-      if (hover) label.title = hover;
-      box.append(label);
-      for (const week of weeks(child.days)) {
+    box.style.setProperty('--weeks', String(weekCount));
+    for (let w = 0; w < weekCount; w++) {
+      const block = el('div', 'kq-week-block');
+      const head = weekHead(rows[0].weeks[w], open, planning, today);
+      if (w > 0) head.classList.add('kq-later');
+      block.append(placed(el('div', w > 0 ? 'kq-corner kq-repeat' : 'kq-corner'), 1, 1), placed(head, w + 2, 1));
+      rows.forEach(({ child, weeks: childWeeks }, r) => {
+        const [text, hover] = row(child);
+        const label = el('div', w > 0 ? 'kq-kid-repeat' : 'kq-kid', text);
+        if (hover) label.title = hover;
         const cell = el('div', 'kq-week');
-        for (const day of week) if (open.includes(day.weekday)) cell.append(tile(day, planning, today));
-        box.append(cell);
-      }
+        if (w > 0) cell.classList.add('kq-later');
+        for (const day of childWeeks[w]) if (open.includes(day.weekday)) cell.append(tile(day, planning, today));
+        block.append(placed(label, 1, r + 2), placed(cell, w + 2, r + 2));
+      });
+      box.append(block);
     }
     return box;
   }

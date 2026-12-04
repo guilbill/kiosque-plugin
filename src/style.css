@@ -22,13 +22,22 @@
 .kq-header .kq-print-btn { margin-left: auto; }
 .kq-print-btn:disabled { cursor: default; opacity: 0.5; }
 
-.kq-grid { display: grid; column-gap: 6px; margin-top: 12px; align-items: stretch; }
-.kq-grid > * { padding-block: 3px; display: flex; align-items: center; }
-.kq-kid { font-weight: 700; padding-right: 8px; }
-.kq-week { display: flex; gap: 3px; }
-.kq-weekdays { display: flex; gap: 3px; align-items: end; }
+.kq-view { container-type: inline-size; }
+.kq-grid {
+  display: grid; grid-template-columns: auto repeat(var(--weeks), 1fr);
+  column-gap: 6px; margin-top: 12px;
+}
+.kq-week-block { display: contents; }
+.kq-week-block > * {
+  grid-column: var(--col); grid-row: var(--row);
+  padding-block: 3px; display: flex; align-items: center;
+}
+.kq-week-block > .kq-repeat, .kq-week-block > .kq-kid-repeat { display: none; }
+.kq-kid, .kq-kid-repeat { font-weight: 700; padding-right: 8px; }
+.kq-week { gap: 3px; }
+.kq-weekdays { gap: 3px; align-items: end; }
 /* A clear line between weeks, header included. */
-.kq-week + .kq-week, .kq-weekdays + .kq-weekdays { border-left: 2px solid #9ca3af; padding-left: 6px; }
+.kq-week.kq-later, .kq-weekdays.kq-later { border-left: 2px solid #9ca3af; padding-left: 6px; }
 .kq-wd {
   flex: 1; min-width: 26px; text-align: center; color: #6b7280;
   display: flex; flex-direction: column; line-height: 1.15;
@@ -104,6 +113,17 @@ button.kq-tile { cursor: pointer; }
 
 @media (max-width: 640px) {
   .kq-edit-body { grid-template-columns: 1fr; }
+}
+
+/* Narrow screens (phones): one block per week, stacked, names repeated. */
+@container (max-width: 700px) {
+  .kq-grid { display: flex; flex-direction: column; gap: 8px; }
+  .kq-week-block { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; }
+  .kq-week-block > * { grid-column: auto; grid-row: auto; }
+  .kq-week-block > .kq-kid-repeat { display: flex; }
+  .kq-week-block > .kq-repeat { display: block; }
+  .kq-week.kq-later, .kq-weekdays.kq-later { border-left: none; padding-left: 0; }
+  .kq-week-block + .kq-week-block { border-top: 2px solid #9ca3af; padding-top: 8px; }
 }
 
 /* All activities on the view page */

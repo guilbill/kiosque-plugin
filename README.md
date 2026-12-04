@@ -3,7 +3,8 @@
 Extension Firefox (et Chrome) pour le portail Kiosque Famille de Villers-lès-Nancy.
 Elle remplace le planning des réservations par une vue mois compacte : une ligne par
 enfant, une colonne par jour, toutes les activités sur la même page, et une
-impression à la semaine, au mois ou sur l'année scolaire.
+impression à la semaine, au mois ou sur l'année scolaire. Sur téléphone (Firefox pour
+Android), les semaines s'empilent l'une sous l'autre.
 
 Extension non officielle, sans lien avec l'éditeur de Kiosque Famille ni avec la mairie.
 
