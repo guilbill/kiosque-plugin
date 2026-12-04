@@ -1,0 +1,791 @@
+<!DOCTYPE html><html lang="fr" class="  ext-strict" style="font-size: 100%;"><head>
+<link rel="stylesheet" type="text/css" href="../image/bt_msgboard.css?v=1789547666"><link rel="stylesheet" type="text/css" href="../image/style_pg.css?v=1789547666"><link rel="stylesheet" type="text/css" href="../../image/Print.css?v=1559124143" media="print"><link rel="stylesheet" type="text/css" href="../../image/Style.css?v=1580305156"><link rel="stylesheet" type="text/css" href="../../image/Style_CH.css?v=1559124143"><link rel="stylesheet" type="text/css" href="../image/style_responsive.css?v=1789547666"><link rel="stylesheet" type="text/css" href="../image/style_responsive_mobile.css?v=1789547666">	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+	<link rel="stylesheet" type="text/css" href="https://villerslesnancy.kiosquefamille.fr/kiosque/include/cookies/css/tarteaucitron.css?v=20230203"><script id="" async="" src="https://villerslesnancy.kiosquefamille.fr/kiosque/include/cookies/lang/tarteaucitron.fr.js?v=20230203"></script><script id="" async="" src="https://villerslesnancy.kiosquefamille.fr/kiosque/include/cookies/tarteaucitron.services.js?v=20230203"></script><style type="text/css">div#tarteaucitronRoot.tarteaucitronBeforeVisible:before {content: '';position: fixed;width: 100%;height: 100%;background: white;top: 0;left: 0;z-index: 999;opacity: 0.5;}div#tarteaucitronAlertBig:before {content: 'Le site utilise des cookies :';font-size: 35px;}body #tarteaucitronRoot div#tarteaucitronAlertBig {width: 60%;min-width: 285px;height: auto;margin: auto;left: 50%;top: 50%;transform: translate(-50%, -50%);box-shadow: 0 0 9000px #000;border-radius: 20px;padding: 35px 25px;}span#tarteaucitronDisclaimerAlert {padding: 0 30px;}#tarteaucitronRoot span#tarteaucitronDisclaimerAlert {margin: 10px 0 30px;display: block;text-align: center;font-size: 21px;}@media screen and (max-width: 900px) {div#tarteaucitronAlertBig button {margin: 0 auto 10px!important;display: block!important;}}</style></head><body class="   ext-webkit ext-chrome ext-linux" onload="Waitoff();"><input type="hidden" name="opt_img_crop" id="opt_img_crop" value=""><script type="text/javascript" src="../include/jquerry.js?v=1789547667"></script>
+<link rel="stylesheet" type="text/css" href="../image/jquery.datetimepicker.css?v=1789547666">
+<script type="text/javascript" src="../include/jquery.datetimepicker.js?v=1789547668"></script>
+<script type="text/javascript" src="../include/jqueryui.js?v=1789547667"></script>
+<script type="text/javascript" src="../include/jqueryCorner.js?v=1789547668"></script>
+
+<link rel="stylesheet" type="text/css" href="../ext-js/resources/css/ext-all.css?v=1789547665">
+<script type="text/javascript" src="../ext-js/adapter/ext/ext-base.js?v=1789547664"></script>
+<script type="text/javascript" src="../ext-js/ext-all.js?v=1789547664"></script>
+<script type="text/javascript" src="../ext-js/source/locale/ext-lang-fr.js?v=1789547665"></script>
+<script type="text/javascript" src="../ext-js/checkcolumn.js?v=1789547664"></script>
+<script type="text/javascript" src="../include/ext_grid_param.js?v=1789547667"></script>
+
+<script type="text/javascript" src="../include/fonctions_js.js?v=1789547668"></script>
+<script type="text/javascript" src="../include/js_exporter.js?v=1789547667"></script>
+
+<script type="text/javascript" src="../include/FControleDate.js?v=1789547668"></script>
+<style>
+li{
+	margin-left:15px;
+}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="text/javascript" src="../include/soapclient.js?v=1789547667"></script>
+<script type="text/javascript" src="../include/editions.js?v=1789547667"></script>
+<link rel="stylesheet" type="text/css" href="../image/Style_calendrier.css?v=1789547666">
+<script type="text/javascript" src="../include/fonctions_calendrier.js?v=1789547667"></script>
+<script type="text/javascript" src="../include/jquery.ihavecookies.js?v=1789547668"></script>
+<link rel="alternate" type="application/rss+xml" title="Kiosque Suivi des Demandes" href="../rss/rss_suivi.php?v=1789547670">
+
+	<link rel="stylesheet" type="text/css" href="../include/tooltipster/tooltipster.css?v=1789547667">
+	<script type="text/javascript" src="../include/tooltipster/tooltipster.js?v=1789547667"></script>
+	<script>
+		if(!MSG){
+			var MSG= new Object();
+		}
+		$(document).ready(function() {
+			$.each(MSG, function(k, v) {
+				var id = "#"+k+"_link";
+				$(id).attr({
+					alt: v.replace(/\n/g, "<br>"),
+					title:v.replace(/\n/g, "<br>")
+				});
+			});
+			$('.tooltip').on('contextmenu', function () { return false; });
+			$('.tooltip').tooltipster({ theme: ['tooltipster-noir', 'tooltipster-noir-customized'], delay: [200, 500], delayTouch: [200, 1000], contentAsHTML: true , debug:false});		});
+		
+		function GetDocumentation(fichier){
+
+			if(window.frames[0]){
+				window.frames[0].location='../messagerie/dlfile.php?documentation=1&fichier='+fichier;
+			} else {
+				window.open('../messagerie/dlfile.php?documentation=1&fichier='+fichier);
+			}
+		}
+
+		function OpenDocumentation(fichier) {
+			window.open('../documentation/'+fichier+'.php');
+		}
+		
+	</script>
+	<title>Vos inscriptions</title><script type="text/javascript" src="../moncompte/fr_fiche_famille.js?v=1789547670"></script><script for="window" event="onload" type="text/javascript">
+	if (navigator.appName!='Netscape') {
+		ChangeOnglet('tr_55','td_');
+	} else {
+		if (document.getElementById) {
+			ChangeOnglet('tr_55',document.getElementById("td_"));
+		}
+	}
+
+//Charge le CP de l'onget 1 en saisie
+</script>
+
+<img alt="" id="patienter_image" src="../image/fond.png" style="position: fixed; opacity: 0.3; z-index: 100; top: 0px; left: 0px; width: 100%; height: 100%; display: none;"><div id="patiente" style="z-index: 101; display: none;"><div class="Wait" id="patiente_libelle">Veuillez patienter svp ...</div><div id="patiente_msg_etape"></div><div id="patiente_msg_act"></div><div id="msg_progression_maj_base"></div><div id="patiente_msg_load"><img src="../image/wait.gif" alt="Veuillez patienter"></div></div>
+<form name="formulaire" id="formulaire" method="POST" action="fr_fiche_famille.php" enctype="multipart/form-data" class="class_form_fiche_famille">
+<input type="hidden" name="MAX_FILE_SIZE" value="100000000">
+<input type="hidden" name="menu_actuel" id="menu_actuel" value=""><input type="hidden" name="insc_service" id="insc_service" autocomplete="off">
+<input type="hidden" name="insc_codenf" id="insc_codenf" value="" autocomplete="off">
+<input type="hidden" name="insc_codenf_s" id="insc_codenf_s" value="" autocomplete="off">
+<input type="hidden" name="insc_multiple" id="insc_multiple" value="0" autocomplete="off">
+<input type="hidden" name="insc_multiple_tunnel" id="insc_multiple_tunnel" value="0" autocomplete="off">
+<input type="hidden" name="insc_id_form" id="insc_id_form" autocomplete="off">
+<input type="hidden" name="insc_id_page" id="insc_id_page" autocomplete="off">
+<input type="hidden" name="insc_notif" id="insc_notif" autocomplete="off">
+<input type="hidden" name="contents_pdf" id="contents_pdf" value="" autocomplete="off">
+<input type="hidden" name="format_pdf" id="format_pdf" value="" autocomplete="off">
+<input type="hidden" name="taille_pdf" id="taille_pdf" value="" autocomplete="off">
+<input type="hidden" name="rebootpe" id="rebootpe" value="1" autocomplete="off">
+<input type="hidden" name="timestampnoback" id="timestampnoback" value="00900120260924171553" autocomplete="off">
+<input type="hidden" name="tmp" id="tmp" value="1790262953" autocomplete="off">
+<input type="hidden" name="test" id="test" autocomplete="off">
+<input type="hidden" name="testval" id="testval" autocomplete="off">
+<input type="hidden" name="confirenreg" id="confirenreg" value="" autocomplete="off">
+<input type="submit" name="Envoi" id="Envoi" title="Enregistre le dossier famille" style="display:none" autocomplete="off">
+<input type="hidden" name="provient" id="provient" value="0" autocomplete="off">
+<input type="hidden" name="tr" id="tr" value="55">
+<input type="hidden" name="tr_precedent" id="tr_precedent" value="55" autocomplete="off">
+<input type="Hidden" name="id_demandei" id="id_demandei" value="" autocomplete="off">
+<input type="Hidden" name="td" id="td" value="">
+<input type="hidden" name="trinit" id="trinit" value="" autocomplete="off">
+<input type="hidden" name="tdprovient" id="tdprovient" value="" autocomplete="off">
+<input type="hidden" name="fact_polyfacture" id="fact_polyfacture" value="" autocomplete="off">
+<input type="hidden" name="type_edtion" id="type_edtion" value="" autocomplete="off">
+<input type="hidden" name="access_hidden" id="access_hidden" value="" autocomplete="off">
+<input type="hidden" name="edit_mode" id="edit_mode" value="" autocomplete="off">
+<input type="hidden" name="mode_calend" id="mode_calend" value="" autocomplete="off">
+<input type="hidden" name="type_activite_link" id="type_activite_link" value="" autocomplete="off">
+<input type="hidden" name="temp_field" id="temp_field" value="0" autocomplete="off">
+<input type="hidden" name="token_navigation" id="token_navigation" value="0000000000000000000000000000000000000000" autocomplete="off">
+<input type="hidden" name="Lh_mode_tunnel_insc" id="Lh_mode_tunnel_insc" value="0" autocomplete="off">
+<input type="hidden" name="Lh_mode_tunnel_pe" id="Lh_mode_tunnel_pe" value="0" autocomplete="off">
+<input type="hidden" name="Lh_mode_tunnel_sco" id="Lh_mode_tunnel_sco" value="0" autocomplete="off">
+<input type="hidden" name="Lh_action_tunnel_insc" id="Lh_action_tunnel_insc" value="" autocomplete="off">
+<input type="hidden" name="Lh_action_tunnel_pe" id="Lh_action_tunnel_pe" value="" autocomplete="off">
+<input type="hidden" name="Lh_action_tunnel_sco" id="Lh_action_tunnel_sco" value="" autocomplete="off">
+<input type="hidden" name="FonctionnementDossierPieces" id="FonctionnementDossierPieces" value="" autocomplete="off" disabled="disabled">
+<input type="hidden" name="GS_gestion_panier" id="GS_gestion_panier" value="" autocomplete="off" disabled="disabled">
+	<input type="hidden" name="CP_INI" id="CP_INI" value="5460000" autocomplete="off">
+	<input type="hidden" name="code_famille" id="code_famille" value="009001" autocomplete="off">
+	<input type="hidden" name="code_utilisateur" id="code_utilisateur" value="3" autocomplete="off">
+		<table cellpadding="0" cellspacing="0" role="presentation" style="width:;margin:auto;" border="0" class="ZoneB">
+		<tbody><tr>
+			<td>
+								<img style="display:none;cursor:pointer;z-index:500;" src="../../image/menu_rd.png?v=1580305156" alt="menu icone responsive design" id="ico_menu_rd" onclick="MenuSmart();">
+				<table width="100%" cellspacing="0" cellpadding="0" border="0" class="menuhaut">
+					<tbody><tr>
+						<td width="100%"><div class="banniere">
+	<img src="../../image/banniere.png" alt="Banniere Kiosque Famille">
+</div>
+<div class="banniere_tablette">
+	<img src="../../image/banniere.png" alt="Banniere Kiosque Famille">
+</div>
+<div class="banniere_phone">
+	<img src="../../image/banniere.png" alt="Banniere Kiosque Famille">
+</div></td>
+										</tr>
+									</tbody></table>
+				
+				<link rel="stylesheet" type="text/css" href="../include/img_crop/css/cropper.css?v=1789547669">
+<style type="text/css">.img-crop-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}</style>
+
+<div id="div_resize" role="dialog" aria-modal="true" aria-labelledby="titre_recadrer_image" aria-hidden="true" inert="" style="display:none;"><!--
+	--><h2 id="titre_recadrer_image" class="entete_secondaire soustitre" style="text-align:center;" tabindex="-1">
+		<br>Recadrer mon image<br><br>
+	</h2><!--
+	--><div style="width:100%;background-color:#FFFFFF;" class="docs-buttons" role="toolbar" aria-label="Outils de recadrage de l'image"><!--
+		--><div class="column2div"><div style="padding-left:5px;padding-right:5px;text-align:center;display:inline-block;float:center;width:100px;" class="div_bt_messageboard_a"><button type="button" class="bt_messageboard_a  " onclick="" style="width:100%;" title="Déplacer" aria-label="Déplacer" id="bt_tmp_6ab53ea94d667" data-method="setDragMode" data-option="move"><img src="../image/../image/svg/move.svg" style="margin-right:15px;width:32px;height:32px;vertical-align:middle;" alt="" aria-hidden="true">Déplacer</button></div><div style="padding-left:5px;padding-right:5px;text-align:center;display:inline-block;float:center;width:100px;" class="div_bt_messageboard_a"><button type="button" class="bt_messageboard_a  " onclick="" style="width:100%;" title="Couper" aria-label="Couper" id="bt_tmp_6ab53ea94d696" data-method="setDragMode" data-option="crop"><img src="../image/../image/svg/crop.svg" style="margin-right:15px;width:32px;height:32px;vertical-align:middle;" alt="" aria-hidden="true">Couper</button></div><div style="padding-left:5px;padding-right:5px;text-align:center;display:inline-block;float:center;width:100px;" class="div_bt_messageboard_a"><button type="button" class="bt_messageboard_a  " onclick="" style="width:100%;" title="Zoom +" aria-label="Zoom +" id="bt_tmp_6ab53ea94d6b4" data-method="zoom" data-option="0.1"><img src="../image/../image/svg/zoom_in.svg" style="margin-right:15px;width:32px;height:32px;vertical-align:middle;" alt="" aria-hidden="true">Zoom +</button></div><div style="padding-left:5px;padding-right:5px;text-align:center;display:inline-block;float:center;width:100px;" class="div_bt_messageboard_a"><button type="button" class="bt_messageboard_a  " onclick="" style="width:100%;" title="Zoom -" aria-label="Zoom -" id="bt_tmp_6ab53ea94d6ce" data-method="zoom" data-option="-0.1"><img src="../image/../image/svg/zoom_out.svg" style="margin-right:15px;width:32px;height:32px;vertical-align:middle;" alt="" aria-hidden="true">Zoom -</button></div><br><div style="padding-left:5px;padding-right:5px;text-align:center;display:inline-block;float:center;width:100px;" class="div_bt_messageboard_a"><button type="button" class="bt_messageboard_a  " onclick="" style="width:100%;" title="Déplacer la photo vers la gauche" aria-label="Déplacer la photo vers la gauche" id="bt_tmp_6ab53ea94d6eb" data-method="move" data-option="-10" data-second-option="0"><img src="../image/../image/svg/left.svg" style="margin-right:15px;width:32px;height:32px;vertical-align:middle;" alt="" aria-hidden="true"><span aria-hidden="true">Déplacer</span><span class="img-crop-sr-only"> la photo vers la gauche</span></button></div><div style="padding-left:5px;padding-right:5px;text-align:center;display:inline-block;float:center;width:100px;" class="div_bt_messageboard_a"><button type="button" class="bt_messageboard_a  " onclick="" style="width:100%;" title="Déplacer la photo vers la droite" aria-label="Déplacer la photo vers la droite" id="bt_tmp_6ab53ea94d707" data-method="move" data-option="10" data-second-option="0"><img src="../image/../image/svg/right.svg" style="margin-right:15px;width:32px;height:32px;vertical-align:middle;" alt="" aria-hidden="true"><span aria-hidden="true">Déplacer</span><span class="img-crop-sr-only"> la photo vers la droite</span></button></div><div style="padding-left:5px;padding-right:5px;text-align:center;display:inline-block;float:center;width:100px;" class="div_bt_messageboard_a"><button type="button" class="bt_messageboard_a  " onclick="" style="width:100%;" title="Déplacer la photo vers le haut" aria-label="Déplacer la photo vers le haut" id="bt_tmp_6ab53ea94d722" data-method="move" data-option="0" data-second-option="-10"><img src="../image/../image/svg/up.svg" style="margin-right:15px;width:32px;height:32px;vertical-align:middle;" alt="" aria-hidden="true"><span aria-hidden="true">Déplacer</span><span class="img-crop-sr-only"> la photo vers le haut</span></button></div><div style="padding-left:5px;padding-right:5px;text-align:center;display:inline-block;float:center;width:100px;" class="div_bt_messageboard_a"><button type="button" class="bt_messageboard_a  " onclick="" style="width:100%;" title="Déplacer la photo vers la bas" aria-label="Déplacer la photo vers la bas" id="bt_tmp_6ab53ea94d73d" data-method="move" data-option="0" data-second-option="10"><img src="../image/../image/svg/down.svg" style="margin-right:15px;width:32px;height:32px;vertical-align:middle;" alt="" aria-hidden="true"><span aria-hidden="true">Déplacer</span><span class="img-crop-sr-only"> la photo vers le bas</span></button></div><br><div style="padding-left:5px;padding-right:5px;text-align:center;display:inline-block;float:center;width:100px;" class="div_bt_messageboard_a"><button type="button" class="bt_messageboard_a  " onclick="" style="width:100%;" title="Faire pivoter la photo vers la gauche" aria-label="Faire pivoter la photo vers la gauche" id="bt_tmp_6ab53ea94d758" data-method="rotate" data-option="-45"><img src="../image/../image/svg/rotate_left.svg" style="margin-right:15px;width:32px;height:32px;vertical-align:middle;" alt="" aria-hidden="true"><span aria-hidden="true">Pivoter</span><span class="img-crop-sr-only"> la photo vers la gauche</span></button></div><div style="padding-left:5px;padding-right:5px;text-align:center;display:inline-block;float:center;width:100px;" class="div_bt_messageboard_a"><button type="button" class="bt_messageboard_a  " onclick="" style="width:100%;" title="Faire pivoter la photo vers la droite" aria-label="Faire pivoter la photo vers la droite" id="bt_tmp_6ab53ea94d772" data-method="rotate" data-option="45"><img src="../image/../image/svg/rotate_right.svg" style="margin-right:15px;width:32px;height:32px;vertical-align:middle;" alt="" aria-hidden="true"><span aria-hidden="true">Pivoter</span><span class="img-crop-sr-only"> la photo vers la droite</span></button></div></div><div class="column2div" style="text-align:right;"><div style="padding-left:5px;padding-right:5px;text-align:center;display:inline-block;float:center;width:250px;" class="div_bt_messageboard_a"><button type="button" class="bt_messageboard_a  " onclick="" style="width:100%;" title="Annuler les modifications" aria-label="Annuler les modifications" id="bt_tmp_6ab53ea94d79b" data-method="reset"><img src="../image/../image/svg/refresh.svg" style="margin-right:15px;width:32px;height:32px;vertical-align:middle;" alt="" aria-hidden="true">Annuler les modifications</button></div><br><div style="padding-left:5px;padding-right:5px;text-align:center;display:inline-block;float:center;width:250px;" class="div_bt_messageboard_a"><button type="button" class="bt_messageboard_a  " onclick="QuitterEditeurPhoto();" style="width:100%;" title="Ne pas recadrer" aria-label="Ne pas recadrer" id="bt_tmp_6ab53ea94d7b6"><img src="../image/../image/svg/cancel.svg" style="margin-right:15px;width:32px;height:32px;vertical-align:middle;" alt="" aria-hidden="true">Ne pas recadrer</button></div><br><div style="padding-left:5px;padding-right:5px;text-align:center;display:inline-block;float:center;width:250px;" class="div_bt_messageboard_a"><button type="button" class="bt_messageboard_a  bt_enregistrement " onclick="" style="width:100%;" title="Valider" aria-label="Valider" id="bt_tmp_6ab53ea94d7d2" data-method="getCroppedCanvas" data-option="{ &quot;maxWidth&quot;: 4096, &quot;maxHeight&quot;: 4096 }"><img src="../image/../image/svg/valid.svg" style="margin-right:15px;width:32px;height:32px;vertical-align:middle;" alt="" aria-hidden="true">Valider</button></div></div></div><!--	
+	--><div class="column1div" style="text-align:center"><img id="img_upload_preview" src="" alt="Aperçu de l'image à recadrer"></div><!--	
+	--><div style="width:100%;background-color:#FFFFFF;">
+		<br><br>
+	</div><!--	
+--></div><input type="hidden" name="img_upload_name" id="img_upload_name" value=""><input type="hidden" name="img_upload_id" id="img_upload_id" value=""><input type="hidden" name="img_upload_type" id="img_upload_type" value=""><input type="hidden" name="img_upload_data" id="img_upload_data" value=""><script type="text/javascript" src="../include/img_crop/js/bootstrap.bundle.min.js?v=1789547669"></script>
+<script type="text/javascript" src="../include/img_crop/js/cropper.js?v=1789547669"></script>
+<script type="text/javascript" src="../include/img_crop/js/img_crop.js?v=1789547669"></script>
+<script type="text/javascript" src="../include/img_crop/js/jquery-cropper.js?v=1789547669"></script>
+
+				<table width="100%" cellspacing="0" cellpadding="0" role="presentation" border="0">
+					<tbody><tr>
+						<td width="100%">
+							<table border="0" width="100%" cellpadding="0" cellspacing="0" role="presentation">
+																<tbody><tr>
+									<td width="100%" class="ZoneZ">
+										<div class="ZoneP">
+										<script type="text/javascript" src="../moncompte/identite.js?v=1789547670"></script>
+<script>
+function CompteFam(champ) {
+	var CFam = null;  
+	
+	if(window.XMLHttpRequest) // Firefox   
+	   CFam = new XMLHttpRequest();   
+	else if(window.ActiveXObject) // Internet Explorer   
+	   CFam = new ActiveXObject("Microsoft.XMLHTTP");   
+	else { // XMLHttpRequest non supporté par le navigateur   
+	   alert("Votre navigateur ne supporte pas les objets XMLHTTPRequest...");   
+	}   
+   
+	CFam.open("POST", "CompteFam.php", false);   
+	
+	CFam.onreadystatechange = function() {   
+	   if(CFam.readyState == 4) {
+			//alert(CFam.responseText);
+		  eval(CFam.responseText); 
+		}  
+	};
+	
+	CFam.setRequestHeader("Content-type", "application/x-www-form-urlencoded");   
+	var data = "champ="+champ;   
+	CFam.send(data);   
+}
+
+function CompteAdulte(nomadulte,prenomadulte) {
+	var CAdulte = null;  
+	
+	if(window.XMLHttpRequest) // Firefox   
+	   CAdulte = new XMLHttpRequest();   
+	else if(window.ActiveXObject) // Internet Explorer   
+	   CAdulte = new ActiveXObject("Microsoft.XMLHTTP");   
+	else { // XMLHttpRequest non supporté par le navigateur   
+	   alert("Votre navigateur ne supporte pas les objets XMLHTTPRequest...");   
+	}   
+   
+	CAdulte.open("POST", "../include/Ajax/CompteAdulte.php", false);   
+	
+	CAdulte.onreadystatechange = function() {   
+	   if(CAdulte.readyState == 4) {
+			//alert(CAdulte.responseText);
+		  eval(CAdulte.responseText); 
+		}  
+	};
+	
+	CAdulte.setRequestHeader("Content-type", "application/x-www-form-urlencoded");   
+	var data = "nomadulte="+nomadulte+"&prenomadulte="+prenomadulte;   
+	CAdulte.send(data);   
+}
+
+function AjaxFormatPrenom(obj) {
+	var AFPrenom = null;  
+	
+	if(window.XMLHttpRequest) // Firefox   
+	   AFPrenom = new XMLHttpRequest();   
+	else if(window.ActiveXObject) // Internet Explorer   
+	   AFPrenom = new ActiveXObject("Microsoft.XMLHTTP");   
+	else { // XMLHttpRequest non supporté par le navigateur   
+	   alert("Votre navigateur ne supporte pas les objets XMLHTTPRequest...");   
+	}   
+   
+		AFPrenom.open("POST", "../10109/AjaxFormatPrenom.php", false);   
+	
+	AFPrenom.onreadystatechange = function() {   
+	   if(AFPrenom.readyState == 4) {
+			//alert(AFPrenom.responseText);
+//		  eval(AFPrenom.responseText); 
+		  obj.value = AFPrenom.responseText;
+		  
+		}  
+	};
+		
+	AFPrenom.setRequestHeader("Content-type", "application/x-www-form-urlencoded");   
+	var data = "val="+obj.value;   
+	AFPrenom.send(data);   
+
+}
+function HomonymieTel(tel,nom,prenom) {
+	var HomTel = null;  
+
+	if (creation != 1) {
+		return false;
+	}
+
+	if(window.XMLHttpRequest) // Firefox   
+	   HomTel = new XMLHttpRequest();   
+	else if(window.ActiveXObject) // Internet Explorer   
+	   HomTel = new ActiveXObject("Microsoft.XMLHTTP");   
+	else { // XMLHttpRequest non supporté par le navigateur   
+	   alert("Votre navigateur ne supporte pas les objets XMLHTTPRequest...");   
+	}   
+   
+	HomTel.open("POST", "HomonymieTel.php", false);   
+	
+	HomTel.onreadystatechange = function() {   
+	   if(HomTel.readyState == 4) {
+			//alert(HomTel.responseText);
+		  eval(HomTel.responseText); 
+		}  
+	};
+		
+	HomTel.setRequestHeader("Content-type", "application/x-www-form-urlencoded");   
+	var data = "tel="+tel+"&nom="+nom+"&prenom="+prenom;   
+	HomTel.send(data);   
+}
+
+function ModifVarSession(libelle, valeur, type) {
+	var ModifVar = null;  
+	
+	if(window.XMLHttpRequest) // Firefox   
+	   ModifVar = new XMLHttpRequest();   
+	else if(window.ActiveXObject) // Internet Explorer   
+	   ModifVar = new ActiveXObject("Microsoft.XMLHTTP");   
+	else { // XMLHttpRequest non supporte par le navigateur   
+	   alert("Votre navigateur ne supporte pas les objets XMLHTTPRequest...");   
+	}
+	if (type == 0 || type == 3 ) {
+		ModifVar.open("POST", "../10109/ModifVarSession.php", false);   
+	} else if (type == 1 || type == 2) {
+		ModifVar.open("POST", "ModifVarSession.php", false);   
+	}
+
+	ModifVar.onreadystatechange = function() {   
+	   if(ModifVar.readyState == 4) {
+			//alert(ModifVar.responseText);
+		  eval(ModifVar.responseText); 
+		}  
+	};
+		
+	ModifVar.setRequestHeader("Content-type", "application/x-www-form-urlencoded");   
+	var data = "libelle="+libelle+"&valeur="+valeur+"&type="+type;   
+	ModifVar.send(data);   
+}
+
+
+</script>
+						<table cellpadding="0" cellspacing="0" role="presentation" class="id_haut_tot">
+							<tbody><tr>
+								<td>
+									<table cellpadding="0" cellspacing="0" role="presentation" class="id_hautw">
+										<tbody><tr>
+											<td class="id_hautcol1"><span class="lib_connexion_bienvenue">Bienvenue </span>Mme Paul MARTIN (009001)</td>
+										</tr>
+									</tbody></table>
+									<table cellpadding="0" cellspacing="0" role="presentation" class="id_haut">
+										<tbody><tr>
+											<td class="id_hautcol1">&nbsp;</td>
+											<td class="id_hautcol2 ">
+												<a class="id_haut_ico" href="javascript:ChangementModuleK('55',0,'');" title="Retour à l'accueil"><img src="../image/home.png" style="width:32px;height:32px;vertical-align:middle;" alt="Retour à l'accueil"></a><a class="id_haut_txt" href="javascript:ChangementModuleK('55',0,'');" title="Retour à l'accueil">Accueil</a></td>
+																							<td class="id_hautcol3">&nbsp;</td>
+												<td class="id_hautcol4  id_haut_mess_non_lu">
+													<a class="id_haut_ico" href="javascript:ChangementModuleK('55',23,'');" title="vos messages"><img src="../../image/Email.png" style="width:32px;height:32px;vertical-align:middle;" alt="Vos messages"></a><a class="id_haut_txt" href="javascript:ChangementModuleK('55',23,'');" style="cursor:pointer;" title="vos messages">Vos messages (9)</a></td>
+																							<td class="id_hautcol7">&nbsp;</td>
+											<td class="id_hautcol8 ">
+												<a class="id_haut_ico" href="javascript:Deconnexion('55');" title="Déconnexion"><img src="../../image/Exit.png" style="width:32px;height:32px;vertical-align:middle;" alt="Déconnexion"></a><a class="id_haut_txt" href="javascript:Deconnexion('55');" style="cursor:pointer;" title="Déconnexion">Déconnexion</a></td>
+										</tr>
+									</tbody></table>
+								</td>
+							</tr>
+						</tbody></table>
+						<input type="hidden" name="init_data" id="init_data" value="1"><script type="text/javascript" src="../include/calendrier_gene.js?v=1789547668"></script>
+<script type="text/javascript" src="../include/inscription.js?v=1789547668"></script>
+
+<div class="ZoneO menu ">
+	
+	<p class="ariane_thread"><span class="ariane_thread_ici">&nbsp;Vous êtes ici :</span>
+	<a href="#" onclick="ChangementModuleK(&quot;55&quot;,0,&quot;&quot;); return false;" title="Accueil">Accueil</a><span class="ariane_thread_separateur">&nbsp;&gt;&nbsp;</span>&nbsp;Modifier mes réservations</p>
+<br>
+
+<table cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" class="ZoneY">
+	<tbody><tr>
+		<td id="menu" valign="top" class="menu_smart">								<table border="0" cellspacing="0" cellpadding="0" role="presentation" width="100%" class="cartouche" style="width:100%;" id="menu1">
+									<thead>
+										<tr>
+											<td class="titre" id="menu_titre_1">Mes Informations</td>
+										</tr>
+									</thead>
+									<tbody><tr>
+										<td>
+											<ul>
+																	<li><a href="#" class="" title="&nbsp;Ma Fiche Famille" onclick="ChangementModuleK(document.getElementById(&quot;tr&quot;).value,75,&quot;&quot;);$('#menu_actuel').val('1'); return false;">&nbsp;Ma Fiche Famille</a></li>
+																		<li><a href="#" class="" title="&nbsp;Mes codes d'accès" onclick="ChangementModuleK(document.getElementById(&quot;tr&quot;).value,64,&quot;&quot;);$('#menu_actuel').val('1'); return false;">&nbsp;Mes codes d'accès</a></li>
+																		<li><a href="#" class="" title="&nbsp; Suivre mes demandes" onclick="ChangementModuleK(document.getElementById(&quot;tr&quot;).value,23,&quot;&quot;);$('#menu_actuel').val('1'); return false;">&nbsp; Suivre mes demandes</a></li>
+																		<li><a href="#" class="" title="&nbsp;Fiche Enfant" onclick="ChangementModuleK(document.getElementById(&quot;tr&quot;).value,303,&quot;&quot;);$('#menu_actuel').val('1'); return false;">&nbsp;Fiche Enfant</a></li>
+															</ul>
+						</td>
+					</tr>
+				</tbody></table>
+												<table border="0" cellspacing="0" cellpadding="0" role="presentation" width="100%" class="cartouche" style="width:100%;" id="menu2">
+									<thead>
+										<tr>
+											<td class="titre" id="menu_titre_2">Mes Inscriptions</td>
+										</tr>
+									</thead>
+									<tbody><tr>
+										<td>
+											<ul>
+																	<li><a href="#" class="" title="&nbsp;Inscription à une activité" onclick="ChangementModuleK(document.getElementById(&quot;tr&quot;).value,302,&quot;&quot;);$('#menu_actuel').val('2'); return false;">&nbsp;Inscription à une activité</a></li>
+																		<li><a href="#" class="menu_lien_courant" title="&nbsp;Modifier mes réservations" onclick="ChangementModuleK(document.getElementById(&quot;tr&quot;).value,55,&quot;&quot;);$('#menu_actuel').val('2'); return false;" aria-current="page">&nbsp;Modifier mes réservations</a></li>
+																		<li><a href="#" class="" title="&nbsp;Mes modifications de réservations" onclick="ChangementModuleK(document.getElementById(&quot;tr&quot;).value,305,&quot;&quot;);$('#menu_actuel').val('2'); return false;">&nbsp;Mes modifications de réservations</a></li>
+																		<li><a href="#" class="" title="&nbsp; Visualiser mes réservations" onclick="ChangementModuleK(document.getElementById(&quot;tr&quot;).value,3013,&quot;&quot;);$('#menu_actuel').val('2'); return false;">&nbsp; Visualiser mes réservations</a></li>
+															</ul>
+						</td>
+					</tr>
+				</tbody></table>
+												<table border="0" cellspacing="0" cellpadding="0" role="presentation" width="100%" class="cartouche" style="width:100%;" id="menu3">
+									<thead>
+										<tr>
+											<td class="titre" id="menu_titre_3">Mes Finances</td>
+										</tr>
+									</thead>
+									<tbody><tr>
+										<td>
+											<ul>
+																	<li><a href="#" class="" title="&nbsp;Liste de mes factures" onclick="ChangementModuleK(document.getElementById(&quot;tr&quot;).value,3001,&quot;&quot;);$('#menu_actuel').val('3'); return false;">&nbsp;Liste de mes factures</a></li>
+																		<li><a href="#" class="" title="&nbsp;Payer en ligne" onclick="ChangementModuleK(document.getElementById(&quot;tr&quot;).value,13,&quot;&quot;);$('#menu_actuel').val('3'); return false;">&nbsp;Payer en ligne</a></li>
+															</ul>
+						</td>
+					</tr>
+				</tbody></table>
+												<table border="0" cellspacing="0" cellpadding="0" role="presentation" width="100%" class="cartouche" style="width:100%;" id="menu5">
+									<thead>
+										<tr>
+											<td class="titre" id="menu_titre_5">Mes Documents</td>
+										</tr>
+									</thead>
+									<tbody><tr>
+										<td>
+											<ul>
+																	<li><a href="#" class="" title="&nbsp;Documents à télécharger" onclick="ChangementModuleK(document.getElementById(&quot;tr&quot;).value,200,&quot;&quot;);$('#menu_actuel').val('5'); return false;">&nbsp;Documents à télécharger</a></li>
+																		<li><a href="#" class="" title="Mes dossiers et pièces" onclick="ChangementModuleK(document.getElementById(&quot;tr&quot;).value,3042,&quot;&quot;);$('#menu_actuel').val('5'); return false;">Mes dossiers et pièces</a></li>
+																		<li><a href="#" class="" title="Mes documents" onclick="ChangementModuleK(document.getElementById(&quot;tr&quot;).value,3029,&quot;&quot;);$('#menu_actuel').val('5'); return false;">Mes documents</a></li>
+															</ul>
+						</td>
+					</tr>
+				</tbody></table>
+												<table border="0" cellspacing="0" cellpadding="0" role="presentation" width="100%" class="cartouche" style="width:100%;" id="menu6">
+									<thead>
+										<tr>
+											<td class="titre" id="menu_titre_6">Contact</td>
+										</tr>
+									</thead>
+									<tbody><tr>
+										<td>
+											<ul>
+																	<li><a href="#" class="" title="Contactez-nous enfance" onclick="ChangementModuleK(document.getElementById(&quot;tr&quot;).value,25,&quot;111&quot;);$('#menu_actuel').val('6'); return false;">Contactez-nous enfance</a></li>
+															</ul>
+						</td>
+					</tr>
+				</tbody></table>
+				</td>		<td id="page" valign="top" class="page_smart_on page_inscription_board">
+<h1 class="titre">
+	&nbsp;Modifier mes réservations</h1>
+<div class="container_page">
+	<div class="container_info">
+				<div class="container_page ">
+			Cliquez sur le lien 'Modifier' pour modifier le calendrier de présence de votre enfant pour une activité		</div>
+		<br>
+			</div>
+<input type="hidden" name="codenf" value="" id="codenf"><input type="hidden" name="service" value="" id="service"><input type="hidden" name="anneecou" value="" id="anneecou"><input type="hidden" name="catalogue" id="catalogue" value=""><input type="hidden" name="catalogue_calend" id="catalogue_calend" value=""><input type="hidden" name="codenf_calend" id="codenf_calend" value=""><input type="hidden" name="anneecou_calend" id="anneecou_calend" value=""><input type="hidden" name="service_selection" id="service_selection" value=""><input type="hidden" name="mode_fratrie" id="mode_fratrie" value="">	<div class="container_info bordure_droite bordure_gauche bordure_haut bordure_bas container_insc_usager interdiv2">
+		
+				<div class="container_page container_texte soustitre interdiv2">
+			<legend>DURAND Louis (6 ans)</legend> 
+		</div>
+		<div class="inscription_activite bordure_haut">
+						<div class="inscription_board_col_insc">
+							<div class="TH2_color3 container_tableau col1 entete_act_insc_board">
+								&nbsp;
+							</div><div class="container_tableau txt_center col2">
+																	<a href="javascript:ChargeEditionInscriptionV2('1250','009101','1');" title="Imprimer">
+										<img class="img_logopdf" src="../image/pdf.png" alt="Charger l'edition de l'activité"> 
+									</a>
+																</div>
+						</div><div class="inscription_board_col_libact  no_tarif_board">
+							<div class="TH2_color3 container_tableau entete_act_insc_board">
+								Activité
+							</div><div class="container_tableau">
+								ACCUEIL SOIR TILLEUL 16H30-17H30 2026/2027							</div>
+						</div><div class="inscription_board_col_action  no_tarif_board">
+							<div class="TH2_color3 container_tableau entete_act_insc_board">
+								Action
+							</div><div class="container_tableau">
+								<a href="javascript:ChargeCalendEnfService('009101','1250',1,'1', '0');" title="Modifier">Modifier</a>							</div>
+						</div><div class="inscription_board_col_lieu">
+								<div class="TH2_color3 container_tableau entete_act_insc_board">Lieu</div><div class="container_tableau"></div>
+							</div><div class="inscription_board_col_calendrier txt_center"><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board">Lu</div><div class="txt_center">					<img src="../image/clean.png" class="img_jour_reserve_hebdo" border="0" title="Le Lundi est sélectionné" alt="Le Lundi est sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board">Ma</div><div class="txt_center">					<img src="../image/cancel.png" class="img_jour_non_reserve_hebdo" border="0" title="Le Mardi n'est pas sélectionné" alt="Le Mardi n'est pas sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board">Me</div><div class="txt_center">					<img src="../image/cancel.png" class="img_jour_non_reserve_hebdo" border="0" title="Le Mercredi n'est pas sélectionné" alt="Le Mercredi n'est pas sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board">Je</div><div class="txt_center">					<img src="../image/clean.png" class="img_jour_reserve_hebdo" border="0" title="Le Jeudi est sélectionné" alt="Le Jeudi est sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board">Ve</div><div class="txt_center">					<img src="../image/clean.png" class="img_jour_reserve_hebdo" border="0" title="Le Vendredi est sélectionné" alt="Le Vendredi est sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board">Sa</div><div class="txt_center">					<img src="../image/cancel.png" class="img_jour_non_reserve_hebdo" border="0" title="Le Samedi n'est pas sélectionné" alt="Le Samedi n'est pas sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board">Di</div><div class="txt_center">					<img src="../image/cancel.png" class="img_jour_non_reserve_hebdo" border="0" title="Le Dimanche n'est pas sélectionné" alt="Le Dimanche n'est pas sélectionné">
+					</div></div></div></div><div class="inscription_activite bordure_haut">
+						<div class="inscription_board_col_insc">
+							<div class="TH2_color3 container_tableau col1 entete_act_insc_board_suivante">
+								&nbsp;
+							</div><div class="container_tableau txt_center col2">
+																	<a href="javascript:ChargeEditionInscriptionV2('1275','009101','1');" title="Imprimer">
+										<img class="img_logopdf" src="../image/pdf.png" alt="Charger l'edition de l'activité"> 
+									</a>
+																</div>
+						</div><div class="inscription_board_col_libact  no_tarif_board">
+							<div class="TH2_color3 container_tableau entete_act_insc_board_suivante">
+								Activité
+							</div><div class="container_tableau">
+								RESTAURATION SCOLAIRE TILLEULS 2026/2027							</div>
+						</div><div class="inscription_board_col_action  no_tarif_board">
+							<div class="TH2_color3 container_tableau entete_act_insc_board_suivante">
+								Action
+							</div><div class="container_tableau">
+								<a href="javascript:ChargeCalendEnfService('009101','1275',1,'1', '0');" title="Modifier">Modifier</a>							</div>
+						</div><div class="inscription_board_col_lieu">
+								<div class="TH2_color3 container_tableau entete_act_insc_board_suivante">Lieu</div><div class="container_tableau">RESTAURANT TILLEULS</div>
+							</div><div class="inscription_board_col_calendrier txt_center"><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board_suivante">Lu</div><div class="txt_center">					<img src="../image/clean.png" class="img_jour_reserve_hebdo" border="0" title="Le Lundi est sélectionné" alt="Le Lundi est sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board_suivante">Ma</div><div class="txt_center">					<img src="../image/clean.png" class="img_jour_reserve_hebdo" border="0" title="Le Mardi est sélectionné" alt="Le Mardi est sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board_suivante">Me</div><div class="txt_center">					<img src="../image/cancel.png" class="img_jour_non_reserve_hebdo" border="0" title="Le Mercredi n'est pas sélectionné" alt="Le Mercredi n'est pas sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board_suivante">Je</div><div class="txt_center">					<img src="../image/clean.png" class="img_jour_reserve_hebdo" border="0" title="Le Jeudi est sélectionné" alt="Le Jeudi est sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board_suivante">Ve</div><div class="txt_center">					<img src="../image/clean.png" class="img_jour_reserve_hebdo" border="0" title="Le Vendredi est sélectionné" alt="Le Vendredi est sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board_suivante">Sa</div><div class="txt_center">					<img src="../image/cancel.png" class="img_jour_non_reserve_hebdo" border="0" title="Le Samedi n'est pas sélectionné" alt="Le Samedi n'est pas sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board_suivante">Di</div><div class="txt_center">					<img src="../image/cancel.png" class="img_jour_non_reserve_hebdo" border="0" title="Le Dimanche n'est pas sélectionné" alt="Le Dimanche n'est pas sélectionné">
+					</div></div></div></div></div>		<div class="column1div txt_right reservations_famille_usager_haut_ecran">
+			<button type="button" class="bt_messageboard_a" onclick="form_validator_goto_ancre('page');" style="width:30%;" title="Retour en haut de la page">
+				<img alt="" src="../../image/eject.png" style="width:32px;height:32px;vertical-align:middle;" title="Retour en haut de la page">&nbsp;Retour en haut de la page
+			</button>
+		</div>
+		<br>
+			<div class="container_info bordure_droite bordure_gauche bordure_haut bordure_bas container_insc_usager interdiv1">
+		
+				<div class="container_page container_texte soustitre interdiv1">
+			<legend>DURAND Jules (9 ans)</legend> 
+		</div>
+		<div class="inscription_activite bordure_haut">
+						<div class="inscription_board_col_insc">
+							<div class="TH2_color3 container_tableau col1 entete_act_insc_board">
+								&nbsp;
+							</div><div class="container_tableau txt_center col2">
+																	<a href="javascript:ChargeEditionInscriptionV2('1250','009102','1');" title="Imprimer">
+										<img class="img_logopdf" src="../image/pdf.png" alt="Charger l'edition de l'activité"> 
+									</a>
+																</div>
+						</div><div class="inscription_board_col_libact  no_tarif_board">
+							<div class="TH2_color3 container_tableau entete_act_insc_board">
+								Activité
+							</div><div class="container_tableau">
+								ACCUEIL SOIR TILLEUL 16H30-17H30 2026/2027							</div>
+						</div><div class="inscription_board_col_action  no_tarif_board">
+							<div class="TH2_color3 container_tableau entete_act_insc_board">
+								Action
+							</div><div class="container_tableau">
+								<a href="javascript:ChargeCalendEnfService('009102','1250',1,'1', '0');" title="Modifier">Modifier</a>							</div>
+						</div><div class="inscription_board_col_lieu">
+								<div class="TH2_color3 container_tableau entete_act_insc_board">Lieu</div><div class="container_tableau"></div>
+							</div><div class="inscription_board_col_calendrier txt_center"><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board">Lu</div><div class="txt_center">					<img src="../image/clean.png" class="img_jour_reserve_hebdo" border="0" title="Le Lundi est sélectionné" alt="Le Lundi est sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board">Ma</div><div class="txt_center">					<img src="../image/clean.png" class="img_jour_reserve_hebdo" border="0" title="Le Mardi est sélectionné" alt="Le Mardi est sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board">Me</div><div class="txt_center">					<img src="../image/cancel.png" class="img_jour_non_reserve_hebdo" border="0" title="Le Mercredi n'est pas sélectionné" alt="Le Mercredi n'est pas sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board">Je</div><div class="txt_center">					<img src="../image/clean.png" class="img_jour_reserve_hebdo" border="0" title="Le Jeudi est sélectionné" alt="Le Jeudi est sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board">Ve</div><div class="txt_center">					<img src="../image/clean.png" class="img_jour_reserve_hebdo" border="0" title="Le Vendredi est sélectionné" alt="Le Vendredi est sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board">Sa</div><div class="txt_center">					<img src="../image/cancel.png" class="img_jour_non_reserve_hebdo" border="0" title="Le Samedi n'est pas sélectionné" alt="Le Samedi n'est pas sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board">Di</div><div class="txt_center">					<img src="../image/cancel.png" class="img_jour_non_reserve_hebdo" border="0" title="Le Dimanche n'est pas sélectionné" alt="Le Dimanche n'est pas sélectionné">
+					</div></div></div></div><div class="inscription_activite bordure_haut">
+						<div class="inscription_board_col_insc">
+							<div class="TH2_color3 container_tableau col1 entete_act_insc_board_suivante">
+								&nbsp;
+							</div><div class="container_tableau txt_center col2">
+																	<a href="javascript:ChargeEditionInscriptionV2('1275','009102','1');" title="Imprimer">
+										<img class="img_logopdf" src="../image/pdf.png" alt="Charger l'edition de l'activité"> 
+									</a>
+																</div>
+						</div><div class="inscription_board_col_libact  no_tarif_board">
+							<div class="TH2_color3 container_tableau entete_act_insc_board_suivante">
+								Activité
+							</div><div class="container_tableau">
+								RESTAURATION SCOLAIRE TILLEULS 2026/2027							</div>
+						</div><div class="inscription_board_col_action  no_tarif_board">
+							<div class="TH2_color3 container_tableau entete_act_insc_board_suivante">
+								Action
+							</div><div class="container_tableau">
+								<a href="javascript:ChargeCalendEnfService('009102','1275',1,'1', '0');" title="Modifier">Modifier</a>							</div>
+						</div><div class="inscription_board_col_lieu">
+								<div class="TH2_color3 container_tableau entete_act_insc_board_suivante">Lieu</div><div class="container_tableau">RESTAURANT TILLEULS</div>
+							</div><div class="inscription_board_col_calendrier txt_center"><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board_suivante">Lu</div><div class="txt_center">					<img src="../image/clean.png" class="img_jour_reserve_hebdo" border="0" title="Le Lundi est sélectionné" alt="Le Lundi est sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board_suivante">Ma</div><div class="txt_center">					<img src="../image/clean.png" class="img_jour_reserve_hebdo" border="0" title="Le Mardi est sélectionné" alt="Le Mardi est sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board_suivante">Me</div><div class="txt_center">					<img src="../image/cancel.png" class="img_jour_non_reserve_hebdo" border="0" title="Le Mercredi n'est pas sélectionné" alt="Le Mercredi n'est pas sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board_suivante">Je</div><div class="txt_center">					<img src="../image/clean.png" class="img_jour_reserve_hebdo" border="0" title="Le Jeudi est sélectionné" alt="Le Jeudi est sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board_suivante">Ve</div><div class="txt_center">					<img src="../image/clean.png" class="img_jour_reserve_hebdo" border="0" title="Le Vendredi est sélectionné" alt="Le Vendredi est sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board_suivante">Sa</div><div class="txt_center">					<img src="../image/cancel.png" class="img_jour_non_reserve_hebdo" border="0" title="Le Samedi n'est pas sélectionné" alt="Le Samedi n'est pas sélectionné">
+					</div></div><div class="tab_jour_calend_hebdo"><div class="TH2_color3 container_tableau txt_center  entete_act_insc_board_suivante">Di</div><div class="txt_center">					<img src="../image/cancel.png" class="img_jour_non_reserve_hebdo" border="0" title="Le Dimanche n'est pas sélectionné" alt="Le Dimanche n'est pas sélectionné">
+					</div></div></div></div></div>		<div class="column1div txt_right reservations_famille_usager_haut_ecran">
+			<button type="button" class="bt_messageboard_a" onclick="form_validator_goto_ancre('page');" style="width:30%;" title="Retour en haut de la page">
+				<img alt="" src="../../image/eject.png" style="width:32px;height:32px;vertical-align:middle;" title="Retour en haut de la page">&nbsp;Retour en haut de la page
+			</button>
+		</div>
+		<br>
+			<div class="container_info bordure_droite bordure_gauche bordure_haut bordure_bas container_insc_usager interdiv2">
+		
+				<div class="container_page container_texte soustitre interdiv2">
+			<legend>MARTIN Paul (Adulte)</legend> 
+		</div>
+					<div class="container_page container_texte">
+				Aucune inscription disponible
+			</div>
+			</div>		<div class="column1div txt_right reservations_famille_usager_haut_ecran">
+			<button type="button" class="bt_messageboard_a" onclick="form_validator_goto_ancre('page');" style="width:30%;" title="Retour en haut de la page">
+				<img alt="" src="../../image/eject.png" style="width:32px;height:32px;vertical-align:middle;" title="Retour en haut de la page">&nbsp;Retour en haut de la page
+			</button>
+		</div>
+		<br>
+			<div class="container_info bordure_droite bordure_gauche bordure_haut bordure_bas container_insc_usager interdiv1">
+		
+				<div class="container_page container_texte soustitre interdiv1">
+			<legend>DURAND Laure Anne (Adulte)</legend> 
+		</div>
+					<div class="container_page container_texte">
+				Aucune inscription disponible
+			</div>
+			</div>		<div class="column1div txt_right reservations_famille_usager_haut_ecran">
+			<button type="button" class="bt_messageboard_a" onclick="form_validator_goto_ancre('page');" style="width:30%;" title="Retour en haut de la page">
+				<img alt="" src="../../image/eject.png" style="width:32px;height:32px;vertical-align:middle;" title="Retour en haut de la page">&nbsp;Retour en haut de la page
+			</button>
+		</div>
+		<br>
+			<div class="container_info bordure_bas bordure_droite bordure_gauche bordure_haut">
+		<b>&nbsp; <u>Légende :</u></b>
+		<br>
+		<br>
+		<div class="column2div">&nbsp; <img alt="" src="../image/clean.png" border="0" style="vertical-align: middle;max-height:24px;">&nbsp; Jour réservé</div>
+		<div class="column2div">&nbsp; <img alt="" src="../image/cancel.png" border="0" style="vertical-align: middle;max-height:24px;">&nbsp; Jour non réservé</div>
+	</div>
+	<br>
+</div>
+<iframe id="dl_file" name="dl_file" style="display:none;" title="Fenêtre de traitement"></iframe>
+		</td>
+	</tr>
+</tbody></table>
+</div>										</div>
+									</td>
+								</tr>		
+								<tr>
+									<td colspan="2" id="ZonePercbas">
+																				<table id="MessagePercbas" cellpadding="0" cellspacing="0" role="presentation" width="">
+											<tbody><tr>
+												<td width="100%"><div><strong><font face="sans-serif" size="1">Traitement des données à caractère personnel</font></strong><br>
+<br>
+<font face="sans-serif" size="1">Les informations personnelles que vous nous communiquez par l'envoi d'un courrier électronique, par connection à un service en ligne, par renseignement d'un formulaire ou par tout autre moyen sont strictement confidentielles et destinées au traitement de vos demandes par les services de la mairie. Elles ne sont transmises à aucun tiers ni à titre onéreux ni à titre gratuit. Conformément à la loi n° 78-17 du 6 janvier 1978 modifiée en 2004 et au Règlement Général sur la Protection des données (RGPD) 2016/679 du Parlement européen et du Conseil du 27 avril 2016, vous bénéficiez d'un droit d'accès, de rectification ou de suppression des informations qui vous concernent, que vous pouvez exercer en vous adressant à :</font></div>
+
+<div><font face="sans-serif" size="1">La Déléguée à la protection des données </font></div>
+
+<div><font face="sans-serif" size="1">soit par téléphone <strong>03.57.80.06.57</strong></font><br>
+<font face="sans-serif" size="1">soit par courriel <strong>cnil@grandnancy.eu</strong></font><br>
+<font face="sans-serif" size="1">soit à l'adresse postale suivante :</font><br>
+<strong><font face="sans-serif" size="1">Déléguée à la protection des données </font><br>
+<font face="sans-serif" size="1">Métropole du Grand Nancy,</font><br>
+<font face="sans-serif" size="1">22-24, viaduc Kennedy c.o. n°80036</font><br>
+<font face="sans-serif" size="1">54035 NANCY Cedex.</font></strong></div>
+</td>
+											</tr>
+										</tbody></table>
+									</td>
+								</tr>
+							</tbody></table>
+						</td>
+					</tr>
+				</tbody></table>
+							</td>
+		</tr>
+	</tbody></table>
+	<script>
+Waitoff();
+</script>
+<input type="hidden" name="Lh_etape_cours_tunnel_insc" id="Lh_etape_cours_tunnel_insc" value="" autocomplete="off">	
+<!--
+//---------------------------------------------------
+//				Technocarte 2025-2026 ©			
+//				Version 1.8.0.01					
+//---------------------------------------------------
+ --></form>
+<div id="div_form_deco" style="display:none;"></div>	
+<iframe id="frame_dossier" name="frame_dossier" style="display:none;" title="frame de téléchargement des documents"></iframe>
+<script>
+</script>
+
+<input type="hidden" name="cookies_tc" id="cookies_tc" value="1"><script type="text/javascript" src="../include/cookies/tarteaucitron.js"></script>
+<script>
+// Ajout des Attributs nécéssaires au fonctionnement du Service Youtube de TarteAucitron 
+$(".youtube_player_container" ).each(function( index ) {
+	var elem = $(this).find("iframe");
+	elem.parent().html('<div class="youtube_player" videoID="'+$(this).attr('id')+'" width="'+elem.attr('width')+'" height="'+elem.attr('height')+'" style="margin-left:auto;margin-right:auto" controls="0" showinfo="0" autoplay="0" mute="0" srcdoc="srcdoc" loop="0" loading="0"></div>');
+});
+
+	tarteaucitronForceExpire = "365";
+	tarteaucitronExpireInDay = true;
+	
+//$(document).ready(function() {	
+	tarteaucitron.init({
+    "privacyUrl": "", /* Privacy policy url */
+    "bodyPosition": "bottom", /* or top to bring it as first element for accessibility */
+
+    "hashtag": "#KiosqueFamille", /* Open the panel with this hashtag */
+    "cookieName": "cookiePres", /* Cookie name */
+
+    "orientation": "middle", /* Banner position (top - bottom - middle - popup) */
+
+    "groupServices": false, /* Group services by category */
+    "serviceDefaultState": "wait", /* Default state (true - wait - false) */
+
+    "showAlertSmall": false, /* Show the small banner on bottom right */
+    "cookieslist": false, /* Show the cookie list */
+    
+    "showIcon": true, /* Show cookie icon to manage cookies */
+    // "iconSrc": "", /* Optionnal: URL or base64 encoded image */
+    "iconPosition": "BottomRight", /* Position of the icon between BottomRight, BottomLeft, TopRight and TopLeft */
+
+    "adblocker": false, /* Show a Warning if an adblocker is detected */
+
+    "DenyAllCta" : true, /* Show the deny all button */
+    "AcceptAllCta" : true, /* Show the accept all button when highPrivacy on */
+    "highPrivacy": true, /* HIGHLY RECOMMANDED Disable auto consent */
+
+    "handleBrowserDNTRequest": false, /* If Do Not Track == 1, disallow all */
+
+    "removeCredit": true, /* Remove credit link */
+    "moreInfoLink": true, /* Show more info link */
+    "useExternalCss": false, /* If false, the tarteaucitron.css file will be loaded */
+    "useExternalJs": false, /* If false, the tarteaucitron.services.js file will be loaded */
+
+    //"cookieDomain": ".my-multisite-domaine.fr", /* Shared cookie for subdomain website */
+
+    "readmoreLink": "", /* Change the default readmore link pointing to tarteaucitron.io */
+    
+    "mandatory": true, /* Show a message about mandatory cookies */
+    "mandatoryCta": true, /* Show the disabled accept button when mandatory on */
+	"lang" :"fr"
+});
+		tarteaucitron.lang = {
+
+		"middleBarHead": "Le site utilise des cookies :",
+		"adblock": "Bonjour! Ce site joue la transparence et vous donne le choix des services tiers &agrave;  activer.",
+		"adblock_call": "Merci de d&eacute;sactiver votre adblocker pour commencer la personnalisation.",
+		"reload": "Recharger la page",
+
+		"alertBigScroll": "En continuant de d&eacute;filer,",
+		"alertBigClick": "En poursuivant votre navigation,",
+		"alertBig": "vous acceptez l'utilisation de services tiers pouvant installer des cookies",
+
+		"alertBigPrivacy": "Ce site utilise des cookies et vous donne le contrôle sur ce que vous souhaitez activer. Cliquer sur Personnaliser",
+		"alertSmall": "Gestion des services",
+		"acceptAll": "Tout accepter",
+		"personalize": "Personnaliser",
+		"close": "Fermer",
+
+		"privacyUrl": "Politique de confidentialit&eacute;",
+
+		"all": "Pr&eacute;f&eacute;rences pour tous les services",
+
+		"info": "Protection de votre vie priv&eacute;e",
+		"disclaimer": "En autorisant ces services tiers, vous acceptez le dépôt et la lecture de cookies ainsi que l&apos;utilisation de technologies de suivi nécessaires à leur bon fonctionnement.",
+		"allow": "Autoriser",
+		"deny": "Interdire",
+		"noCookie": "Ce service ne d&eacute;pose aucun cookie.",
+		"useCookie": "Ce service peut d&eacute;poser",
+		"useCookieCurrent": "Ce service a d&eacute;pos&eacute;",
+		"useNoCookie": "Ce service n'a d&eacute;pos&eacute; aucun cookie.",
+		"more": "En savoir plus",
+		"source": "Voir le site officiel",
+		"credit": "Gestion des cookies par tarteaucitron.js",
+		"noServices": "Ce site n'utilise aucun cookie n&eacute;cessitant votre consentement.",
+
+		"toggleInfoBox": "Afficher/masquer les informations sur le stockage des cookies",
+		"title": "Panneau de gestion des cookies",
+		"cookieDetail": "D&eacute;tail des cookies",
+		"ourSite": "sur notre site",
+		"modalWindow": "(fen&egrave;tre modale)",
+		"newWindow": "(nouvelle fen&agrave;tre)",
+		"allowAll": "Tout accepter",
+		"denyAll": "Tout refuser",
+
+		"icon": "Cookies",
+
+		"fallback": "est d&eacute;sactiv&eacute;.",
+		"allowed": "autoris&eacute;",
+		"disallowed": "interdit",
+
+		"ads": {
+			"title": "R&eacute;gies publicitaires",
+			"details": "Les r&eacute;gies publicitaires permettent de g&eacute;n&eacute;rer des revenus en commercialisant les espaces publicitaires du site."
+		},
+		"analytic": {
+			"title": "Mesure d'audience",
+			"details": "Les services de mesure d'audience permettent de g&eacute;n&eacute;rer des statistiques de fr&eacute;quentation utiles &agrave;  l'am&eacute;lioration du site."
+		},
+		"social": {
+			"title": "R&eacute;seaux sociaux",
+			"details": "Les r&eacute;seaux sociaux permettent d'am&eacute;liorer la convivialit&eacute; du site et aident &agrave;;  sa promotion via les partages."
+		},
+		"video": {
+			"title": "Vid&eacute;os",
+			"details": "Les services de partage de vid&eacute;o permettent d'enrichir le site de contenu multim&eacute;dia et augmentent sa visibilit&eacute;."
+		},
+		"comment": {
+			"title": "Commentaires",
+			"details": "Les gestionnaires de commentaires facilitent le d&eacute;p&agrave;;´t de vos commentaires et luttent contre le spam."
+		},
+		"support": {
+			"title": "Support",
+			"details": "Les services de support vous permettent d'entrer en contact avec l'&eacute;quipe du site et d'aider &agrave;  son am&eacute;lioration."
+		},
+		"api": {
+			"title": "APIs",
+			"details": "Les APIs permettent de charger des scripts : g&eacute;olocalisation, moteurs de recherche, traductions, ..."
+		},
+		"other": {
+			"title": "Autre",
+			"details": "Services visant &agrave; afficher du contenu web."
+		},
+
+		"mandatoryTitle": "Cookies obligatoires",
+		"mandatoryText": "Ce site utilise des cookies n&eacute;cessaires &agrave; son bon fonctionnement. Ils ne peuvent pas &ecirc;tre d&eacute;sactiv&eacute;s."
+	};
+	
+	
+
+</script>
+
+<div id="tarteaucitronRoot" data-nosnippet="true" lang="fr" role="region" aria-labelledby="tac_title"><div role="heading" aria-level="1" id="tac_title" class="tac_visually-hidden">Panneau de gestion des cookies</div><div id="tarteaucitronPremium"></div><button type="button" id="tarteaucitronBack" aria-label="Fermer" title="Fermer"></button><div id="tarteaucitron" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" tabindex="-1">   <button type="button" id="tarteaucitronClosePanel">       Fermer   </button>   <div id="tarteaucitronServices">      <div class="tarteaucitronLine tarteaucitronMainLine" id="tarteaucitronMainLineOffset">         <span class="tarteaucitronH1" role="heading" aria-level="1" id="dialogTitle">Panneau de gestion des cookies</span>         <div id="tarteaucitronInfo">         En autorisant ces services tiers, vous acceptez le dépôt et la lecture de cookies ainsi que l'utilisation de technologies de suivi nécessaires à leur bon fonctionnement.         </div>         <div class="tarteaucitronName">            <span class="tarteaucitronH2" role="heading" aria-level="2">Préférences pour tous les services</span>         </div>         <div class="tarteaucitronAsk" id="tarteaucitronScrollbarAdjust">            <button type="button" id="tarteaucitronAllAllowed" class="tarteaucitronAllow">               <span class="tarteaucitronCheck" aria-hidden="true"></span> Tout accepter            </button>             <button type="button" id="tarteaucitronAllDenied" class="tarteaucitronDeny">               <span class="tarteaucitronCross" aria-hidden="true"></span> Tout refuser            </button>         </div>      </div>      <div class="tarteaucitronBorder">         <div class="clear"></div><ul><li id="tarteaucitronServicesTitle_mandatory"><div class="tarteaucitronTitle">   <button type="button" tabindex="-1"><span class="tarteaucitronPlus" aria-hidden="true"></span> Cookies obligatoires</button></div><ul id="tarteaucitronServices_mandatory"><li class="tarteaucitronLine">   <div class="tarteaucitronName">       <span class="tarteaucitronH3" role="heading" aria-level="3">Ce site utilise des cookies nécessaires à son bon fonctionnement. Ils ne peuvent pas être désactivés.</span>       <span class="tarteaucitronListCookies" aria-hidden="true"></span><br>   </div>   <div class="tarteaucitronAsk">       <button type="button" class="tarteaucitronAllow" tabindex="-1" disabled="">           <span class="tarteaucitronCheck" aria-hidden="true"></span> Autoriser       </button>        <button type="button" class="tarteaucitronDeny" style="visibility:hidden" tabindex="-1">           <span class="tarteaucitronCross" aria-hidden="true"></span> Interdire       </button>    </div></li></ul></li>         <li id="tarteaucitronServicesTitle_api" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="2">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailsapi" data-index="0"><span class="tarteaucitronPlus" aria-hidden="true"></span> APIs</button>            </div>            <div id="tarteaucitronDetailsapi" class="tarteaucitronDetails tarteaucitronInfoBox">               Les APIs permettent de charger des scripts : géolocalisation, moteurs de recherche, traductions, ...            </div>         <ul id="tarteaucitronServices_api"></ul></li>         <li id="tarteaucitronServicesTitle_other" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="2">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailsother" data-index="1"><span class="tarteaucitronPlus" aria-hidden="true"></span> Autre</button>            </div>            <div id="tarteaucitronDetailsother" class="tarteaucitronDetails tarteaucitronInfoBox">               Services visant à afficher du contenu web.            </div>         <ul id="tarteaucitronServices_other"></ul></li>         <li id="tarteaucitronServicesTitle_comment" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="2">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailscomment" data-index="2"><span class="tarteaucitronPlus" aria-hidden="true"></span> Commentaires</button>            </div>            <div id="tarteaucitronDetailscomment" class="tarteaucitronDetails tarteaucitronInfoBox">               Les gestionnaires de commentaires facilitent le dépà;´t de vos commentaires et luttent contre le spam.            </div>         <ul id="tarteaucitronServices_comment"></ul></li>         <li id="tarteaucitronServicesTitle_analytic" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="2">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailsanalytic" data-index="3"><span class="tarteaucitronPlus" aria-hidden="true"></span> Mesure d'audience</button>            </div>            <div id="tarteaucitronDetailsanalytic" class="tarteaucitronDetails tarteaucitronInfoBox">               Les services de mesure d'audience permettent de générer des statistiques de fréquentation utiles à&nbsp; l'amélioration du site.            </div>         <ul id="tarteaucitronServices_analytic"></ul></li>         <li id="tarteaucitronServicesTitle_ads" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="2">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailsads" data-index="4"><span class="tarteaucitronPlus" aria-hidden="true"></span> Régies publicitaires</button>            </div>            <div id="tarteaucitronDetailsads" class="tarteaucitronDetails tarteaucitronInfoBox">               Les régies publicitaires permettent de générer des revenus en commercialisant les espaces publicitaires du site.            </div>         <ul id="tarteaucitronServices_ads"></ul></li>         <li id="tarteaucitronServicesTitle_social" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="2">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailssocial" data-index="5"><span class="tarteaucitronPlus" aria-hidden="true"></span> Réseaux sociaux</button>            </div>            <div id="tarteaucitronDetailssocial" class="tarteaucitronDetails tarteaucitronInfoBox">               Les réseaux sociaux permettent d'améliorer la convivialité du site et aident à;&nbsp; sa promotion via les partages.            </div>         <ul id="tarteaucitronServices_social"></ul></li>         <li id="tarteaucitronServicesTitle_support" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="2">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailssupport" data-index="6"><span class="tarteaucitronPlus" aria-hidden="true"></span> Support</button>            </div>            <div id="tarteaucitronDetailssupport" class="tarteaucitronDetails tarteaucitronInfoBox">               Les services de support vous permettent d'entrer en contact avec l'équipe du site et d'aider à&nbsp; son amélioration.            </div>         <ul id="tarteaucitronServices_support"></ul></li>         <li id="tarteaucitronServicesTitle_video" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="2">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailsvideo" data-index="7"><span class="tarteaucitronPlus" aria-hidden="true"></span> Vidéos</button>            </div>            <div id="tarteaucitronDetailsvideo" class="tarteaucitronDetails tarteaucitronInfoBox">               Les services de partage de vidéo permettent d'enrichir le site de contenu multimédia et augmentent sa visibilité.            </div>         <ul id="tarteaucitronServices_video"></ul></li>             <li id="tarteaucitronNoServicesTitle" class="tarteaucitronLine">Ce site n'utilise aucun cookie nécessitant votre consentement.</li>         </ul>         <div class="tarteaucitronHidden tarteaucitron-spacer-20" id="tarteaucitronScrollbarChild"></div>       </div>   </div></div><div tabindex="-1" id="tarteaucitronAlertBig" class="tarteaucitronAlertBigTop" style="opacity: 0; display: none;">   <span id="tarteaucitronDisclaimerAlert">       Ce site utilise des cookies et vous donne le contrôle sur ce que vous souhaitez activer. Cliquer sur Personnaliser   </span>   <button type="button" class="tarteaucitronCTAButton tarteaucitronAllow" id="tarteaucitronPersonalize2">       <span class="tarteaucitronCheck" aria-hidden="true"></span> Tout accepter   </button>   <button type="button" class="tarteaucitronCTAButton tarteaucitronDeny" id="tarteaucitronAllDenied2">       <span class="tarteaucitronCross" aria-hidden="true"></span> Tout refuser   </button>   <button type="button" id="tarteaucitronCloseAlert" aria-label="Personnaliser (fenètre modale)" title="Personnaliser (fenètre modale)">       Personnaliser   </button></div><div id="tarteaucitronPercentage" style="display: none;"></div><div id="tarteaucitronIcon" class="tarteaucitronIconBottomRight" style="display: block">   <button type="button" id="tarteaucitronManager" aria-label="Cookies (fenètre modale)" title="Cookies (fenètre modale)">       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAGA0lEQVRoge1a207bWBRdBtJwLYZhKDMVmlSK1LxNkPo+ZH6g8B6p5AuALwC+APoFoVLeoT8whPeRSt+CZKmZVu3AiIsRlEtCktGyjy8xzuXYhvahS0JJHJ/4rLP3XnuffcAPfGdQ7mM6jRLSAF4BxqsbewB2lRS2o35mpEQaJcwCyANIdLi1DGBNSWEzqmdHRqRRwjqAJclhtExOSUEP+/xIiDRKhhUWfL7ShTtBuJnqcw+/z4Ql0xNmMEwSSz4kuNIzSgpjSsqYJP/GeE185wYJroedRyiLNEpGLLzzrHSuk+83SgbxvOcyyRaDziWsRVZkSRDinpzPbwVGWIucuohsKynMS47fAQyls/BMSRmKJo3AFhG5wm2N1wF+Zs3zebbFfR0RxrXcJHQlgH+LMW616pR/WiIMEXfW3mtzXyeEGWsjKot8c4TOI98L+iKaR5PS6IUk88RLAO9F8UjrbYoYMOosNavpfmODIiwRXRR/G3ohaWVo1RU/c30jV8ab2mV8qVGzHWBOLyTLZiWs5Rolg/C3ySOi0tXP/k4aEwOwSBKPJs7Rp16ABJTe+p1xVX0It/owqqdDEMRoqd3RFxqDPh20Ig6VEPVC0i5RSCD+6wl6HlW7GksSlUMV11/GrUs5NasFLusDE9ELSVphXemtJwaT/8JyIRvxNNCfBmIiNdR04LII3DSrbe0yjqvyJF/ppptqVlt+MCLCEh/oOkPPP6N38Mb5cnQBGFsEqmXg5j3QMwoMzwGnr4HYbybBq13gZAOom/FO63zdf2qQArCsZrUN2TlJy69eSDKYV+6Q4MpP75ivHzPA53ngaBW4eGuSOt0A/lsGPmXMz0+3TFJcTfFbPfFbfnwlhON+iQhlWmA82CQ4ocQ7c6KcfL3DHuls0yT6Sx4YnLXJDCQOIRRv5yGIJBgP8Sdisj2qubpc5UGJmo+W49ifVmzL8HcpGhQPvZCUKiCliIhEN0tr2OCqHuSA8gwQ/92MkU7gxEmeVqGrTTgpxPXbUrtGWYus0I9thRIraagRQUIDf7Qn4yZhKRiFQIyhfMfUr3yblokVWSJ6k8xSnc7eNN/RjowfCYiFoDUFer1S3gW6JiJ8Nt30EMbEhU+vzSIztuRYjRLsR8IHLjlf7HZ+MrWWEXxNmbvapt4jGSqZRYSkGUetSNTPzHsui5YMQ2ajJUNks6mw4wT54Ok2ShnzzIPCUGshzawCRKy5FqvrTZe0RWzQGvw79m67XZjKmxJrLsICjtZa55gxXy+6F4sYsEtxTqhXdRTLC8ulSDaWoCLsolfN+8YUhOsJV709H7Cudr0LlVEtzqBcN+shEyThdR941OnAbF8pirKJqXyupTRTtQSReiVmXW1j7oBErB0d9xM2WEd5J9ZKYtuR4WKwwBSoORbpGrJ5ZI9lt71irJmGX1px0JYE26uNErawr2zfIcP4OHEKXm66PA3wjpCNEfpJunI4muifPjKvsFCkGjExTq63yxMJsZNMYF/J4HmDC5A3Yq36jy0ClePHVhwuu/b1HSFlEfHD5ZtD1bEK44Qu1mWys6tbWmZyPWckzlPTGiRw/XHCuk+q4Rek+mVrVL/UppwrdDEGNV2kpyuhccgc5Oxm9vWnn+19vJrVpLor0kTUrGacMplb1CfOFyTD4o9uNrHqr2Z+ZMSp1c2XcVSORnh9Q81q3k599ETgkNnjg0nGzi10K7rX+bZpHbrblPcY5A4Zxk2xcjzCvTpd9027Aa0QtouyyrKFRR6D/04DwkFGvHPXM3Qda/Jb4nPgI7hQLVM1q5HIBt2MzQNa57Z1DiiLAGa5Mi+O4Sz3Mpp6laPHO6InII3ITnX1QtI+EOX+m9ZxleOZ/j9PiuKoLi3aqXPuEoSye/Vhkm+LalbLtHhMS0R6zu7aZ3vP2jOjL7QVv4McxhcDnZIelAQibGIbULOapf3PuE1Vs9qeaOTdkVKr00gCQiw4NlBzDvf1Lxx+uP5r3Dgv5KQZRzWn+GRwz8jmDS8itUg7iB6vLuJCF5Uty4A9mVKkFR6MiJDachST/oHvHgD+B4SoUIitpF05AAAAAElFTkSuQmCC" alt="Cookies (fenètre modale)" title="Cookies (fenètre modale)">   </button></div></div></body></html>

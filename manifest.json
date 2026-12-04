@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Vue compacte pour Kiosque Famille",
+  "version": "0.2.0",
+  "description": "Affiche le planning des réservations Kiosque Famille de Villers-lès-Nancy en vue mois compacte. Extension non officielle.",
+  "homepage_url": "https://github.com/guilbill/kiosque-plugin",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://villerslesnancy.kiosquefamille.fr/kiosque/moncompte/*"],
+      "js": [
+        "src/parse.js",
+        "src/render.js",
+        "src/fetch-views.js",
+        "src/print-data.js",
+        "src/print-render.js",
+        "src/edit-parse.js",
+        "src/edit-render.js",
+        "src/entry-parse.js",
+        "src/entry-render.js",
+        "src/main.js"
+      ],
+      "css": ["src/style.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "kiosque-famille@guilbill",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "kiosque-plugin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "build": "mkdir -p dist && rm -f dist/kiosque-famille.zip && zip -r -X dist/kiosque-famille.zip manifest.json src icons LICENSE"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1",
+    "vitest": "^4.1.11"
+  },
+  "license": "MIT"
+}
